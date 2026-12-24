@@ -1,4 +1,4 @@
-﻿# Zero-Trust and Privacy-Preserving Federated Learning for Intrusion Detection
+# Zero-Trust and Privacy-Preserving Federated Learning for Intrusion Detection
 
 A research implementation of a zero-trust and privacy-preserving federated learning framework for network intrusion detection.
 
@@ -66,7 +66,25 @@ The preprocessing pipeline:
 
 The resulting feature representation contains 192 features.
 
-Dataset files are not included in this repository. Refer to `data/README.md` for acquisition and preparation instructions.
+The validation script checks the standard partition sizes and matching columns. Run it from the repository root before preprocessing:
+
+```powershell
+uv run python src/datasets/validate_unsw.py
+```
+
+The original dataset publication should be cited separately: Moustafa, N., and Slay, J. (2015), “UNSW-NB15: a comprehensive data set for network intrusion detection systems (UNSW-NB15 network data set),” Military Communications and Information Systems Conference (MilCIS), IEEE. Consult the official dataset page for additional dataset publications and current terms.
+
+Dataset files are not included in this repository. The primary source is the [official UNSW-NB15 dataset page](https://research.unsw.edu.au/projects/unsw-nb15-dataset). The experiments used files obtained from a Kaggle mirror; the mirror is not the dataset's originating institution.
+
+Place the verified files in `data/raw/unsw_nb15/verified/` with these exact names:
+
+```text
+data/raw/unsw_nb15/verified/
+├── UNSW_NB15_training-set.csv   # 175,341 records
+└── UNSW_NB15_testing-set.csv    # 82,332 records
+```
+
+A filename reversal was encountered in the Kaggle files used for this project: the downloaded file named `UNSW_NB15_testing-set.csv` contained 175,341 records, while the downloaded file named `UNSW_NB15_training-set.csv` contained 82,332 records. The verified copies were mapped by record count, not by the downloaded filenames. Do not assume that every mirror has the same issue. Always validate the file contents and record counts before training.
 
 ## 4. Federated Configuration
 
@@ -184,6 +202,26 @@ The integrated experiment combines:
 
 Opacus secure mode is disabled. Therefore, the implementation does not claim production cryptographic randomness.
 
+### 6.8 Exploratory Client-Update Detectors
+
+Two diagnostic approaches were evaluated against one label-flipping attack across five
+partition seeds. Each evaluation contains 40 client-level observations.
+
+| Detector | Accuracy | Precision | Recall | F1 | False-positive rate |
+|---|---:|---:|---:|---:|---:|
+| Cumulative-mean cosine detector | 82.50% | 41.67% | 100.00% | 58.82% | 20.00% |
+| Roundwise median/MAD detector | 87.50% | 50.00% | 20.00% | 28.57% | 2.86% |
+
+The cumulative-mean detector identified all five malicious client observations but
+also raised seven false alarms. The roundwise MAD detector raised fewer false alarms
+but identified only one of the five malicious client observations.
+
+These results show different sensitivity and false-alarm trade-offs under the tested
+scenario. They do not establish reliable Byzantine-client detection or generalisation
+to other attacks, datasets, or client populations. The detectors are evaluated
+separately; they do not reject updates or modify the FedAvg aggregation process.
+
+
 ## 7. Held-Out Test Results
 
 The following results were obtained using the held-out UNSW-NB15 test partition containing 82,332 records.
@@ -218,7 +256,6 @@ The experiments use one random seed for the principal comparisons. The reported 
 zero-trust-federated-ids/
 ├── configs/
 ├── data/
-├── docs/
 ├── models/
 ├── results/
 ├── src/
@@ -227,10 +264,8 @@ zero-trust-federated-ids/
 │   ├── federated/
 │   ├── models/
 │   └── security/
-├── tests/
 ├── README.md
-├── CITATION.cff
-├── LICENSE
+├── .gitignore
 ├── pyproject.toml
 └── uv.lock
 ```
@@ -238,6 +273,10 @@ zero-trust-federated-ids/
 Dataset files and trained model checkpoints are excluded from the public repository.
 
 Experimental metrics, configurations, and relevant logs are retained where appropriate.
+
+Automated unit tests for zero-trust admission are maintained within `src/security/`.
+
+Separate exploratory evaluation scripts are available for the cumulative-mean and roundwise MAD client-update detectors.
 
 ## 9. Installation
 
@@ -264,7 +303,7 @@ Activate the environment on Windows:
 
 ## 10. Reproducing Experiments
 
-Prepare the UNSW-NB15 dataset according to `data/README.md`.
+The repository does not include the UNSW-NB15 dataset, processed arrays, or trained model checkpoints. Obtain the official training and testing CSV files separately and place them in `data/raw/unsw_nb15/verified/` with the filenames expected by the validation script.
 
 Run dataset validation:
 
@@ -278,11 +317,13 @@ Run preprocessing:
 uv run python src/datasets/preprocess_unsw.py
 ```
 
-Partition training data across clients:
+Partition the training data across the four simulated clients:
 
 ```bash
 uv run python src/federated/partition_data.py
 ```
+
+The following commands train the individual models. Run them after dataset validation, preprocessing, and client partitioning.
 
 Train the centralised baseline:
 
@@ -314,7 +355,7 @@ Run the secure aggregation experiment:
 uv run python src/federated/secure_aggregation_fedavg.py
 ```
 
-Run the integrated experiment:
+Run the integrated DP and secure aggregation experiment:
 
 ```bash
 uv run python src/federated/dp_secure_zero_trust_fedavg.py
@@ -326,7 +367,43 @@ Run the label-flipping experiment:
 uv run python src/federated/poisoning_fedavg.py
 ```
 
-These commands assume that the required dataset and preprocessing artefacts are available locally.
+### Zero-trust admission unit tests
+
+Run the zero-trust admission unit tests:
+
+```bash
+uv run python -m unittest discover -s src/security -p "test_*.py" -v
+```
+
+### Client-update detector evaluation
+
+The detector evaluations require the precomputed multi-seed diagnostic file `results/multiseed/all_client_diagnostics.csv`. This input is not generated by either detector-evaluation command shown below; prepare it using the project's multi-seed experiment workflow before running these evaluations.
+
+Evaluate the cumulative-mean client-update detector:
+
+```bash
+uv run python src/experiments/evaluate_client_update_detector.py
+```
+
+Evaluate the roundwise median absolute deviation (MAD) detector:
+
+```bash
+uv run python src/experiments/evaluate_roundwise_mad_detector.py
+```
+
+These are exploratory diagnostic evaluations. They do not reject client updates or modify the FedAvg aggregation process.
+
+### Held-out test evaluation
+
+After the required model checkpoints and processed held-out test data have been generated, run:
+
+```bash
+uv run python src/experiments/evaluate_test_set.py
+```
+
+This script evaluates saved checkpoints on the held-out test partition. It does not train models or fit preprocessing transformations.
+
+The commands above assume that the required dataset files, preprocessing artefacts, client partitions, diagnostic data, and model checkpoints are available locally. Training and evaluation scripts may overwrite their corresponding output files.
 
 ## 11. Limitations
 
@@ -354,8 +431,8 @@ Performance measurements depend on the execution environment and should not be i
 
 ## 13. Citation
 
-Citation metadata will be added in `CITATION.cff` after the manuscript's publication details are finalised.
+A machine-readable `CITATION.cff` file is not currently included. When citing this research implementation, use the manuscript's final bibliographic details once publication information is available. Cite the UNSW-NB15 dataset separately using the original dataset publication and the references listed on the official dataset page.
 
 ## 14. Licence
 
-The repository licence will specify the permitted use, modification, and redistribution of the research implementation.
+No `LICENSE` file is currently included in this repository. Therefore, the repository does not currently declare an open-source licence, and users should not assume that reuse, modification, or redistribution is permitted. Contact the authors for permission before reusing the research code. Dataset use is governed separately by the UNSW-NB15 dataset terms; this repository does not redistribute the dataset.
