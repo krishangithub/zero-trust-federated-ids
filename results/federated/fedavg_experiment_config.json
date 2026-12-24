@@ -14,7 +14,7 @@
     "device": "cpu",
     "best_round": 19,
     "best_validation_loss": 0.12111560525340491,
-    "training_time_seconds": 138.00850929995067,
+    "training_time_seconds": 217.14913639996666,
     "client_sizes": [
         22227,
         65920,

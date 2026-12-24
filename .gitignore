@@ -66,3 +66,6 @@ models/**/*.csv
 
 # Unused project boilerplate
 /main.py
+
+# Local backups
+backups/
