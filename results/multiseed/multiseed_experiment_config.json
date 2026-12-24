@@ -1,0 +1,23 @@
+{
+    "experiment": "Multi-seed Federated Poisoning Diagnostics",
+    "dataset": "UNSW-NB15",
+    "partition_seeds": [
+        42,
+        7,
+        21,
+        84,
+        123
+    ],
+    "training_seed": 2026,
+    "total_partition_seeds": 5,
+    "scenarios_per_seed": 2,
+    "total_experimental_runs": 10,
+    "total_clients": 4,
+    "communication_rounds": 20,
+    "local_epochs": 2,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "dirichlet_alpha": 0.5,
+    "malicious_client_id": 2,
+    "total_training_time_seconds": 29550.7345392704
+}

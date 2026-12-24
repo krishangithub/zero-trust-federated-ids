@@ -1,0 +1,32 @@
+{
+  "dataset": "UNSW-NB15",
+  "algorithm": "Zero-Trust DP-FedAvg",
+  "seed": 42,
+  "number_of_clients": 4,
+  "communication_rounds": 20,
+  "local_epochs_per_round": 2,
+  "batch_size": 256,
+  "learning_rate": 0.001,
+  "optimizer": "Adam",
+  "loss": "Unweighted CrossEntropyLoss",
+  "aggregation": "Sample-count weighted FedAvg",
+  "privacy_mechanism": "Record-level DP-SGD via Opacus",
+  "accountant": "rdp",
+  "noise_multiplier": 1.2,
+  "max_grad_norm": 1.0,
+  "delta": 1e-05,
+  "privacy_accounting": "One persistent RDP accountant per client, composed across all communication rounds and local DP-SGD steps. Report maximum client epsilon.",
+  "secure_rng": false,
+  "secure_rng_note": "Opacus secure_mode is disabled in this prototype. The run is for experimental evaluation, not production cryptographic deployment.",
+  "device": "cpu",
+  "client_sizes": [
+    22227,
+    65920,
+    38307,
+    13818
+  ],
+  "best_round": 12,
+  "best_validation_f1": 0.956369490843228,
+  "training_time_seconds": 639.4736805000575,
+  "max_client_epsilon": 4.216499162971747
+}

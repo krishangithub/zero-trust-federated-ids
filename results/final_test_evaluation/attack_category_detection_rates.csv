@@ -1,0 +1,81 @@
+model,attack_category,records,attack_detection_rate
+Centralised,Analysis,677,0.9985228951255539
+Centralised,Backdoor,583,0.9948542024013722
+Centralised,DoS,4089,0.987772071411103
+Centralised,Exploits,11132,0.9864355012576357
+Centralised,Fuzzers,6062,0.6794787198944243
+Centralised,Generic,18871,0.9995230777383286
+Centralised,Normal,37000,0.19332432432432434
+Centralised,Reconnaissance,3496,0.9911327231121282
+Centralised,Shellcode,378,0.9682539682539683
+Centralised,Worms,44,1.0
+FedAvg,Analysis,677,0.9955686853766618
+FedAvg,Backdoor,583,0.9931389365351629
+FedAvg,DoS,4089,0.9902176571288823
+FedAvg,Exploits,11132,0.98499820337765
+FedAvg,Fuzzers,6062,0.6816232266578687
+FedAvg,Generic,18871,0.9994700863759207
+FedAvg,Normal,37000,0.1952972972972973
+FedAvg,Reconnaissance,3496,0.9851258581235698
+FedAvg,Shellcode,378,0.9708994708994709
+FedAvg,Worms,44,0.9545454545454546
+Zero-trust FedAvg,Analysis,677,0.9955686853766618
+Zero-trust FedAvg,Backdoor,583,0.9931389365351629
+Zero-trust FedAvg,DoS,4089,0.9902176571288823
+Zero-trust FedAvg,Exploits,11132,0.98499820337765
+Zero-trust FedAvg,Fuzzers,6062,0.6816232266578687
+Zero-trust FedAvg,Generic,18871,0.9994700863759207
+Zero-trust FedAvg,Normal,37000,0.1952972972972973
+Zero-trust FedAvg,Reconnaissance,3496,0.9851258581235698
+Zero-trust FedAvg,Shellcode,378,0.9708994708994709
+Zero-trust FedAvg,Worms,44,0.9545454545454546
+Label-flipped FedAvg,Analysis,677,0.4534711964549483
+Label-flipped FedAvg,Backdoor,583,0.45969125214408235
+Label-flipped FedAvg,DoS,4089,0.48495964783565665
+Label-flipped FedAvg,Exploits,11132,0.24874236435501257
+Label-flipped FedAvg,Fuzzers,6062,0.12009237875288684
+Label-flipped FedAvg,Generic,18871,0.6252980764135446
+Label-flipped FedAvg,Normal,37000,0.018
+Label-flipped FedAvg,Reconnaissance,3496,0.07065217391304347
+Label-flipped FedAvg,Shellcode,378,0.0026455026455026454
+Label-flipped FedAvg,Worms,44,0.13636363636363635
+Screened FedAvg (exploratory),Analysis,677,0.9955686853766618
+Screened FedAvg (exploratory),Backdoor,583,0.9914236706689536
+Screened FedAvg (exploratory),DoS,4089,0.9892394228417706
+Screened FedAvg (exploratory),Exploits,11132,0.9819439453826806
+Screened FedAvg (exploratory),Fuzzers,6062,0.6098647311118442
+Screened FedAvg (exploratory),Generic,18871,0.999311112288697
+Screened FedAvg (exploratory),Normal,37000,0.17316216216216215
+Screened FedAvg (exploratory),Reconnaissance,3496,0.9768306636155606
+Screened FedAvg (exploratory),Shellcode,378,0.9656084656084656
+Screened FedAvg (exploratory),Worms,44,0.9545454545454546
+DP Zero-trust FedAvg,Analysis,677,0.9970457902511078
+DP Zero-trust FedAvg,Backdoor,583,1.0
+DP Zero-trust FedAvg,DoS,4089,0.9987772071411103
+DP Zero-trust FedAvg,Exploits,11132,0.9991016888250089
+DP Zero-trust FedAvg,Fuzzers,6062,0.9655229297261629
+DP Zero-trust FedAvg,Generic,18871,0.9999470086375921
+DP Zero-trust FedAvg,Normal,37000,0.40462162162162163
+DP Zero-trust FedAvg,Reconnaissance,3496,0.9982837528604119
+DP Zero-trust FedAvg,Shellcode,378,0.9947089947089947
+DP Zero-trust FedAvg,Worms,44,1.0
+Secure Aggregation FedAvg,Analysis,677,0.9955686853766618
+Secure Aggregation FedAvg,Backdoor,583,0.9931389365351629
+Secure Aggregation FedAvg,DoS,4089,0.9902176571288823
+Secure Aggregation FedAvg,Exploits,11132,0.9848185411426518
+Secure Aggregation FedAvg,Fuzzers,6062,0.6840976575387661
+Secure Aggregation FedAvg,Generic,18871,0.9995760691007366
+Secure Aggregation FedAvg,Normal,37000,0.1945135135135135
+Secure Aggregation FedAvg,Reconnaissance,3496,0.9851258581235698
+Secure Aggregation FedAvg,Shellcode,378,0.9708994708994709
+Secure Aggregation FedAvg,Worms,44,0.9545454545454546
+Integrated DP + Secure Aggregation,Analysis,677,0.9970457902511078
+Integrated DP + Secure Aggregation,Backdoor,583,1.0
+Integrated DP + Secure Aggregation,DoS,4089,0.9987772071411103
+Integrated DP + Secure Aggregation,Exploits,11132,0.9991016888250089
+Integrated DP + Secure Aggregation,Fuzzers,6062,0.9655229297261629
+Integrated DP + Secure Aggregation,Generic,18871,0.9999470086375921
+Integrated DP + Secure Aggregation,Normal,37000,0.40464864864864863
+Integrated DP + Secure Aggregation,Reconnaissance,3496,0.9982837528604119
+Integrated DP + Secure Aggregation,Shellcode,378,0.9947089947089947
+Integrated DP + Secure Aggregation,Worms,44,1.0

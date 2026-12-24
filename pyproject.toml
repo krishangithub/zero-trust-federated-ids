@@ -1,0 +1,16 @@
+[project]
+name = "zero-trust-federated-ids"
+version = "0.1.0"
+description = "A research implementation of zero-trust and privacy-preserving federated learning for intrusion detection."
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "jupyter>=1.1.1",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "opacus==1.6.0",
+    "pandas>=3.1.2",
+    "scikit-learn>=1.10.0",
+    "seaborn>=0.13.2",
+    "torch==2.16.0",
+]

@@ -1,0 +1,5 @@
+client_id,records,accountant,noise_multiplier,max_grad_norm,delta,epsilon,accountant_history
+client_1,22227,rdp,1.2,1.0,1e-05,3.190746777396544,<opacus.accountants.rdp.RDPAccountant object at 0x000001CCE1D202F0>
+client_2,65920,rdp,1.2,1.0,1e-05,1.7147133026024255,<opacus.accountants.rdp.RDPAccountant object at 0x000001CCE1D187D0>
+client_3,38307,rdp,1.2,1.0,1e-05,2.331373944560995,<opacus.accountants.rdp.RDPAccountant object at 0x000001CCE1D18A50>
+client_4,13818,rdp,1.2,1.0,1e-05,4.216499162971747,<opacus.accountants.rdp.RDPAccountant object at 0x000001CCE1C6A190>

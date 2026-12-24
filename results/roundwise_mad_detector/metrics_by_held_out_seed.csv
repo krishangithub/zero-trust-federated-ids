@@ -1,0 +1,6 @@
+observations,true_positive,false_positive,true_negative,false_negative,accuracy,precision,recall,f1,false_positive_rate,held_out_partition_seed
+8,0,0,7,1,0.875,0.0,0.0,0.0,0.0,7
+8,0,0,7,1,0.875,0.0,0.0,0.0,0.0,21
+8,0,0,7,1,0.875,0.0,0.0,0.0,0.0,42
+8,0,0,7,1,0.875,0.0,0.0,0.0,0.0,84
+8,1,1,6,0,0.875,0.5,1.0,0.6666666666666666,0.14285714285714285,123

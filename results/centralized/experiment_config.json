@@ -1,0 +1,22 @@
+{
+    "dataset": "UNSW-NB15",
+    "seed": 42,
+    "architecture": "194/192-128-64-2",
+    "batch_size": 256,
+    "epochs": 20,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "loss": "Weighted Cross Entropy",
+    "device": "cpu",
+    "input_features": 192,
+    "class_weights": [
+        1.5655357142857143,
+        0.7346237640355288
+    ],
+    "best_epoch": 20,
+    "best_validation_loss": 0.1197075932880624,
+    "training_time_seconds": 70.46360249991994,
+    "single_record_latency_ms": 0.12579996837303042,
+    "batch_inference_time_seconds": 0.02742890000808984,
+    "batch_throughput_records_per_second": 1278541.975422157
+}

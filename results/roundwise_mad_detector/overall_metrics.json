@@ -1,0 +1,31 @@
+{
+  "observations": 40,
+  "true_positive": 1,
+  "false_positive": 1,
+  "true_negative": 34,
+  "false_negative": 4,
+  "accuracy": 0.875,
+  "precision": 0.5,
+  "recall": 0.2,
+  "f1": 0.2857142857142857,
+  "false_positive_rate": 0.02857142857142857,
+  "evaluation": "leave-one-partition-seed-out",
+  "partition_seeds": [
+    7,
+    21,
+    42,
+    84,
+    123
+  ],
+  "calibration_quantile": 0.95,
+  "window_size_rounds": 5,
+  "consecutive_exceedances_required": 3,
+  "thresholds_by_held_out_seed": {
+    "7": 3.1528580334818326,
+    "21": 4.229909356943321,
+    "42": 4.229909356943321,
+    "84": 4.229909356943321,
+    "123": 2.176298298928163
+  },
+  "note": "Round-wise median/MAD scores are temporally smoothed. Relative update norm is diagnostic only. One label-flipping attack and five partition seeds were evaluated; results do not establish general Byzantine robustness."
+}

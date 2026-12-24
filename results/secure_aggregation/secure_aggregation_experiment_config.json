@@ -1,0 +1,32 @@
+{
+  "dataset": "UNSW-NB15",
+  "algorithm": "Pairwise-mask secure aggregation FedAvg simulation",
+  "seed": 42,
+  "number_of_clients": 4,
+  "client_sizes": [
+    22227,
+    65920,
+    38307,
+    13818
+  ],
+  "communication_rounds": 20,
+  "local_epochs_per_round": 2,
+  "batch_size": 256,
+  "learning_rate": 0.001,
+  "optimizer": "Adam; recreated for each client in each round",
+  "loss": "Weighted CrossEntropyLoss; weights derived from training partitions",
+  "aggregation": "Sample-count weighted model-delta aggregation",
+  "secure_aggregation": "Pairwise additive masks; opposite signs for each client pair; coordinator sums masked weighted deltas",
+  "mask_scale": 1.0,
+  "all_clients_required": true,
+  "dropout_recovery": false,
+  "cryptographic_security": false,
+  "security_limitation": "Single-process simulation. Pairwise secrets are held in the same process and are not protected from the coordinator. No authenticated key exchange, secret sharing, distributed execution, or dropout recovery.",
+  "coordinator_observation": "The aggregation function receives masked weighted deltas only. The single-process simulation does not establish coordinator privacy.",
+  "mask_cancellation_self_test_max_error": 0.0,
+  "device": "cpu",
+  "best_round": 19,
+  "best_validation_f1": 0.9568559174487239,
+  "training_time_seconds": 152.62776230007876,
+  "test_set_used": false
+}

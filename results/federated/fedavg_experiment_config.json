@@ -1,0 +1,28 @@
+{
+    "dataset": "UNSW-NB15",
+    "algorithm": "FedAvg",
+    "seed": 42,
+    "number_of_clients": 4,
+    "communication_rounds": 20,
+    "local_epochs": 2,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "loss": "Weighted Cross Entropy",
+    "dirichlet_alpha": 0.5,
+    "aggregation": "Sample-count weighted averaging",
+    "device": "cpu",
+    "best_round": 19,
+    "best_validation_loss": 0.12111560525340491,
+    "training_time_seconds": 138.00850929995067,
+    "client_sizes": [
+        22227,
+        65920,
+        38307,
+        13818
+    ],
+    "class_weights": [
+        1.5655357142857143,
+        0.7346237640355288
+    ]
+}

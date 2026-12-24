@@ -1,0 +1,17 @@
+{
+    "partition_seed": 7,
+    "training_seed": 2026,
+    "scenario": "clean",
+    "dataset": "UNSW-NB15",
+    "clients": 4,
+    "communication_rounds": 20,
+    "local_epochs": 2,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "dirichlet_alpha": 0.5,
+    "malicious_client_id": null,
+    "attack": "None",
+    "updates_rejected": 0,
+    "device": "cpu",
+    "training_time_seconds": 248.04696774482727
+}

@@ -1,0 +1,30 @@
+{
+  "observations": 40,
+  "true_positive": 5,
+  "false_positive": 7,
+  "true_negative": 28,
+  "false_negative": 0,
+  "accuracy": 0.825,
+  "precision": 0.4166666666666667,
+  "recall": 1.0,
+  "f1": 0.5882352941176471,
+  "false_positive_rate": 0.2,
+  "evaluation": "leave-one-partition-seed-out",
+  "partition_seeds": [
+    7,
+    21,
+    42,
+    84,
+    123
+  ],
+  "cosine_calibration_quantile": 0.05,
+  "minimum_observations_before_alert": 5,
+  "thresholds_by_held_out_seed": {
+    "7": -0.0632993837702088,
+    "21": 0.0021273749065585435,
+    "42": -0.0632993837702088,
+    "84": -0.0632993837702088,
+    "123": -0.0632993837702088
+  },
+  "note": "Relative update norm is diagnostic only. Detection uses the cumulative mean leave-one-out cosine. This evaluation covers one label-flipping attack and five partition seeds."
+}

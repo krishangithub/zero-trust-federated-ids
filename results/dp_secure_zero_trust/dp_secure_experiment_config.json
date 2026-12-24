@@ -1,0 +1,46 @@
+{
+  "dataset": "UNSW-NB15",
+  "algorithm": "Simulated zero-trust DP-SecAgg FedAvg",
+  "seed": 42,
+  "number_of_clients": 4,
+  "client_sizes": [
+    22227,
+    65920,
+    38307,
+    13818
+  ],
+  "communication_rounds": 20,
+  "local_epochs_per_round": 2,
+  "batch_size": 256,
+  "learning_rate": 0.001,
+  "optimizer": "Adam; recreated for each client in each round",
+  "loss": "Unweighted CrossEntropyLoss",
+  "aggregation": "Sample-count weighted model-delta aggregation",
+  "differential_privacy": {
+    "mechanism": "Record-level DP-SGD using Opacus",
+    "accountant": "rdp",
+    "noise_multiplier": 1.2,
+    "max_grad_norm": 1.0,
+    "delta": 1e-05,
+    "accounting": "Persistent per-client RDP accountant across all local DP-SGD steps and communication rounds; maximum client epsilon reported.",
+    "secure_rng": false,
+    "secure_rng_note": "Opacus secure_mode is disabled; this is not a production cryptographic DP deployment."
+  },
+  "secure_aggregation": {
+    "mechanism": "Pairwise additive masking of sample-weighted DP model deltas",
+    "mask_scale": 1.0,
+    "mask_cancellation_self_test_max_error": 0.0,
+    "all_clients_required": true,
+    "dropout_recovery": false,
+    "cryptographic_security": false,
+    "limitation": "Single-process mechanics simulation. Pairwise secrets share the process environment; no authenticated key exchange, distributed secret storage, secure PRG, or dropout recovery."
+  },
+  "zero_trust": "Simulated identity, credential, device-posture, and authorisation checks before training and before update submission.",
+  "device": "cpu",
+  "best_round": 12,
+  "best_validation_f1": 0.956369490843228,
+  "training_time_seconds": 649.8734510999639,
+  "maximum_client_epsilon": 4.216499162971747,
+  "delta": 1e-05,
+  "test_set_used": false
+}

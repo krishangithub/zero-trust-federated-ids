@@ -1,0 +1,16 @@
+{
+    "experiment": "Label-Flipping Attack Update Diagnostics",
+    "dataset": "UNSW-NB15",
+    "attack": "Full binary label flipping",
+    "malicious_client_id": 2,
+    "malicious_clients": 1,
+    "clients": 4,
+    "communication_rounds": 20,
+    "local_epochs": 2,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "seed": 42,
+    "device": "cpu",
+    "updates_rejected": 0,
+    "training_time_seconds": 99.97320652008057
+}

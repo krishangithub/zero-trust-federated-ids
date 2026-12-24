@@ -1,0 +1,68 @@
+# Python cache and generated files
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Build artefacts
+build/
+dist/
+wheels/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Datasets
+data/raw/
+data/processed/
+
+# Model checkpoints and serialised models
+*.pth
+*.pt
+*.joblib
+
+# Archives
+*.zip
+*.tar
+*.gz
+
+# Backup files
+*.bak
+*.py_bak
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Standalone copies of experimental packages
+/client_detector_comparison/
+/client_update_detector_package/
+/roundwise_mad_detector/
+
+# Legacy evaluation output
+models/**/*.csv
+
+# Unused project boilerplate
+/main.py

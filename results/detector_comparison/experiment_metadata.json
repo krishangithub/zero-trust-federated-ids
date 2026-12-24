@@ -1,0 +1,28 @@
+{
+  "evaluation": "leave-one-partition-seed-out",
+  "partition_seeds": [
+    7,
+    21,
+    42,
+    84,
+    123
+  ],
+  "calibration_quantile": 0.95,
+  "temporal_round_cosine_quantile": 0.05,
+  "evaluation_unit": "one client per partition seed and scenario",
+  "calibration_source": "clean client observations from the other four partition seeds",
+  "strategies": [
+    "cosine_only",
+    "norm_only",
+    "temporal_cosine",
+    "combined_cosine_norm"
+  ],
+  "caveats": [
+    "Only one label-flipping attack was evaluated.",
+    "Only five partition seeds were evaluated.",
+    "Four clients provide a small population for round-wise comparisons.",
+    "Thresholds are exploratory and require independent validation.",
+    "Detection is not proof of malicious intent.",
+    "No updates are rejected by this experiment."
+  ]
+}

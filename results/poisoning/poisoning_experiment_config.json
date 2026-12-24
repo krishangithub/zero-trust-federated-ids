@@ -1,0 +1,32 @@
+{
+    "dataset": "UNSW-NB15",
+    "algorithm": "Zero-Trust FedAvg under Label-Flipping Attack",
+    "seed": 42,
+    "number_of_clients": 4,
+    "communication_rounds": 20,
+    "local_epochs": 2,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "aggregation": "Sample-count weighted FedAvg",
+    "admission_checks": [
+        "Identity",
+        "Authentication",
+        "Device posture",
+        "Round-level authorisation"
+    ],
+    "device": "cpu",
+    "best_round": 18,
+    "best_validation_loss": 0.560463105632165,
+    "training_time_seconds": 113.38033920002636,
+    "client_sizes": [
+        22227,
+        65920,
+        38307,
+        13818
+    ],
+    "attack_type": "Label flipping",
+    "malicious_client_id": 2,
+    "malicious_clients": 1,
+    "attack_strategy": "Complete binary label reversal"
+}

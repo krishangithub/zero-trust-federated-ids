@@ -1,0 +1,5 @@
+client_id,records,accountant,noise_multiplier,max_grad_norm,delta,epsilon,optimizer_steps
+client_1,22227,rdp,1.2,1.0,1e-05,3.190746777396544,3480
+client_2,65920,rdp,1.2,1.0,1e-05,1.7147133026024255,10320
+client_3,38307,rdp,1.2,1.0,1e-05,2.331373944560995,6000
+client_4,13818,rdp,1.2,1.0,1e-05,4.216499162971747,2160

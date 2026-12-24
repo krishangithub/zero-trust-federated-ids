@@ -1,0 +1,12 @@
+{
+  "dataset": "UNSW-NB15",
+  "split": "saved official test split",
+  "test_records": 82332,
+  "input_features": 192,
+  "device": "cpu",
+  "batch_size_for_evaluation": 256,
+  "latency_warmup_runs": 20,
+  "latency_measurement_runs": 500,
+  "throughput_repeats": 100,
+  "note": "Models were loaded from existing checkpoints. The test set was not used for training, checkpoint selection, or preprocessing fitting. Latency is model-only on preloaded tensors and excludes data loading."
+}
