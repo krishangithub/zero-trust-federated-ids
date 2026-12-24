@@ -1,12 +1,62 @@
 {
+  "evaluation_timestamp_utc": "2026-12-24T18:15:16.295261+00:00",
+  "repository": {
+    "branch": "main",
+    "commit": "9da82dfed136b73fb3ab4bd937bb86fce95c5c7b"
+  },
   "dataset": "UNSW-NB15",
   "split": "saved official test split",
   "test_records": 82332,
   "input_features": 192,
+  "test_file": "data\\processed\\unsw_nb15\\test.npz",
+  "test_file_sha256": "0a4262b7272cfd1fdd153550f2fb9bec95705887e539c3880b6a466238857c1a",
+  "checkpoint_sha256": {
+    "Centralised": {
+      "path": "models\\centralized\\centralized_ids_model.pth",
+      "sha256": "31f1d3db908585f045a55956580bae3fb0da91f202af325028c780d6e1e35f26"
+    },
+    "FedAvg": {
+      "path": "models\\federated\\fedavg_ids_model.pth",
+      "sha256": "dcbb1f7bc6e97a592ea40ae54ece1b7984ecb4075133b6d66753f1894094c48a"
+    },
+    "Zero-trust FedAvg": {
+      "path": "models\\zero_trust\\zero_trust_fedavg_ids_model.pth",
+      "sha256": "5a001e01a11752a6295919cac69a0f40fb18ac222db59ab70b0d9212c1913c93"
+    },
+    "Label-flipped FedAvg": {
+      "path": "models\\poisoning\\poisoned_fedavg_ids_model.pth",
+      "sha256": "fdc733738e5ad04b18d107d0f4abf1f77a5cbf0ab8820038b15d4c417d7d80a9"
+    },
+    "Screened FedAvg (exploratory)": {
+      "path": "models\\poisoning_defended\\defended_fedavg_ids_model.pth",
+      "sha256": "222e8da95b367b2a5f3679721aab43b7ddf42d34acfb6e31189ea9404d246816"
+    },
+    "DP Zero-trust FedAvg": {
+      "path": "models\\dp_zero_trust\\dp_zero_trust_fedavg_ids_model.pth",
+      "sha256": "5fd918ac6cd730f5450fa763632449e9b4a9f2a52ac907ccc5b857c3abbe9b84"
+    },
+    "Secure Aggregation FedAvg": {
+      "path": "models\\secure_aggregation\\secure_aggregation_fedavg_ids_model.pth",
+      "sha256": "d12f6b83719fddfec0eb246a1618223ad502d4b744075f869efc73f37298d9bd"
+    },
+    "Integrated DP + Secure Aggregation": {
+      "path": "models\\dp_secure_zero_trust\\dp_secure_zero_trust_fedavg_ids_model.pth",
+      "sha256": "fd1714f4215601823d73d30c51a96997e68024fa2e7607a67997ac15a18b51b1"
+    }
+  },
+  "decision_rule": "argmax over the two output logits",
+  "decision_threshold_note": "Binary predictions use argmax over logits. This is equivalent to a class-1 probability threshold of 0.5 for a two-class softmax.",
+  "software_versions": {
+    "python": "3.13.13",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.10.0",
+    "torch": "2.16.0+cpu"
+  },
   "device": "cpu",
   "batch_size_for_evaluation": 256,
   "latency_warmup_runs": 20,
   "latency_measurement_runs": 500,
   "throughput_repeats": 100,
-  "note": "Models were loaded from existing checkpoints. The test set was not used for training, checkpoint selection, or preprocessing fitting. Latency is model-only on preloaded tensors and excludes data loading."
+  "note": "Models were loaded from existing checkpoints. The test set was not used for training, checkpoint selection, or preprocessing fitting. Latency is model-only on preloaded tensors and excludes data loading, preprocessing, network transfer, and end-to-end application overhead. Timing results are hardware- and runtime-dependent."
 }

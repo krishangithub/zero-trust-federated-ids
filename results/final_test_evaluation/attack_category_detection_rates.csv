@@ -1,4 +1,4 @@
-model,attack_category,records,attack_detection_rate
+model,attack_category,records,positive_prediction_rate
 Centralised,Analysis,677,0.9985228951255539
 Centralised,Backdoor,583,0.9948542024013722
 Centralised,DoS,4089,0.987772071411103

@@ -8,8 +8,11 @@ The script loads the already-fitted preprocessing outputs in test.npz and
 saved model checkpoints. It does not train models or fit preprocessing.
 """
 
+import hashlib
 import json
+import platform
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
@@ -29,10 +32,10 @@ from sklearn.metrics import (
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 TEST_PATH = PROJECT_ROOT / "data" / "processed" / "unsw_nb15" / "test.npz"
 RESULT_DIR = PROJECT_ROOT / "results" / "final_test_evaluation"
-RESULT_DIR.mkdir(parents=True, exist_ok=True)
 
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 BATCH_SIZE = 256
+DECISION_RULE = "argmax over the two output logits"
 WARMUP_RUNS = 20
 LATENCY_RUNS = 500
 THROUGHPUT_REPEATS = 100
@@ -67,6 +70,45 @@ class IntrusionDetectionModel(nn.Module):
 
     def forward(self, x):
         return self.network(x)
+
+
+def sha256_file(path: Path) -> str:
+    """Return the SHA-256 digest of a file, read in bounded-size chunks."""
+    digest = hashlib.sha256()
+    with path.open("rb") as file:
+        for chunk in iter(lambda: file.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def validate_test_arrays(X, y, attack_cat):
+    """Validate test arrays before loading any model checkpoint."""
+    if X.ndim != 2:
+        raise ValueError(f"Expected a 2D feature array; found shape {X.shape}.")
+    if len(X) == 0:
+        raise ValueError("The test set is empty.")
+    if len(X) != len(y) or len(X) != len(attack_cat):
+        raise ValueError(
+            "X, y, and attack_cat must contain the same number of records."
+        )
+    if X.shape[1] != 192:
+        raise ValueError(
+            f"Expected 192 input features based on saved checkpoints; found {X.shape[1]}."
+        )
+    if not np.issubdtype(X.dtype, np.number) or not np.isfinite(X).all():
+        raise ValueError("Test features must be numeric and contain no NaN or infinity.")
+    if not np.isin(y, [0, 1]).all():
+        raise ValueError("Test labels must contain only binary values 0 and 1.")
+    if pd.isna(attack_cat).any():
+        raise ValueError("attack_cat contains missing values.")
+
+    # In UNSW-NB15, label 0 denotes Normal and label 1 denotes an attack.
+    is_normal_category = attack_cat.astype(str) == "Normal"
+    if not np.array_equal(y == 0, is_normal_category):
+        raise ValueError(
+            "Binary labels are inconsistent with attack_cat: label 0 must "
+            "correspond to 'Normal', and label 1 to an attack category."
+        )
 
 
 def synchronise():
@@ -137,6 +179,7 @@ def evaluate_one(name, checkpoint, X, y, attack_cat):
 
     logits = torch.cat(all_logits, dim=0)
     probabilities = torch.softmax(logits, dim=1)[:, 1].numpy()
+    # Binary decision rule: argmax over the two class logits.
     predictions = torch.argmax(logits, dim=1).numpy()
 
     tn, fp, fn, tp = confusion_matrix(y, predictions, labels=[0, 1]).ravel()
@@ -202,7 +245,7 @@ def evaluate_one(name, checkpoint, X, y, attack_cat):
             "model": name,
             "attack_category": str(category),
             "records": int(mask.sum()),
-            "attack_detection_rate": float((predictions[mask] == 1).mean()),
+            "positive_prediction_rate": float((predictions[mask] == 1).mean()),
         })
 
     latency = measure_latency(model, X)
@@ -230,14 +273,9 @@ def main():
     y = data["y"]
     attack_cat = data["attack_cat"]
 
-    if X.ndim != 2 or len(X) != len(y):
-        raise ValueError("Unexpected test array dimensions.")
-    if X.shape[1] != 192:
-        raise ValueError(
-            f"Expected 192 input features based on saved checkpoints; found {X.shape[1]}."
-        )
-    if not np.isfinite(X).all():
-        raise ValueError("Test features contain NaN or infinite values.")
+    validate_test_arrays(X, y, attack_cat)
+    RESULT_DIR.mkdir(parents=True, exist_ok=True)
+    test_sha256 = sha256_file(TEST_PATH)
 
     print(f"Test records: {len(y):,}")
     print(f"Feature count: {X.shape[1]}")
@@ -247,9 +285,16 @@ def main():
     summary_rows = []
     per_class_rows = []
     category_rows = []
+    checkpoint_hashes = {}
 
     for name, checkpoint in MODEL_CHECKPOINTS.items():
         print(f"\nEvaluating: {name}")
+        if not checkpoint.is_file():
+            raise FileNotFoundError(f"Checkpoint not found for {name}: {checkpoint}")
+        checkpoint_hashes[name] = {
+            "path": str(checkpoint.relative_to(PROJECT_ROOT)),
+            "sha256": sha256_file(checkpoint),
+        }
         metrics, classes, categories = evaluate_one(
             name, checkpoint, X, y, attack_cat
         )
@@ -273,10 +318,30 @@ def main():
     )
 
     run_info = {
+        "evaluation_timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "repository": {
+        "branch": "main",
+        "commit": "9da82dfed136b73fb3ab4bd937bb86fce95c5c7b"
+        },
         "dataset": "UNSW-NB15",
         "split": "saved official test split",
         "test_records": int(len(y)),
         "input_features": int(X.shape[1]),
+        "test_file": str(TEST_PATH.relative_to(PROJECT_ROOT)),
+        "test_file_sha256": test_sha256,
+        "checkpoint_sha256": checkpoint_hashes,
+        "decision_rule": DECISION_RULE,
+        "decision_threshold_note": (
+            "Binary predictions use argmax over logits. This is equivalent "
+            "to a class-1 probability threshold of 0.5 for a two-class softmax."
+        ),
+        "software_versions": {
+            "python": platform.python_version(),
+            "numpy": np.__version__,
+            "pandas": pd.__version__,
+            "scikit_learn": __import__("sklearn").__version__,
+            "torch": torch.__version__,
+        },
         "device": str(DEVICE),
         "batch_size_for_evaluation": BATCH_SIZE,
         "latency_warmup_runs": WARMUP_RUNS,
@@ -285,7 +350,9 @@ def main():
         "note": (
             "Models were loaded from existing checkpoints. The test set was not "
             "used for training, checkpoint selection, or preprocessing fitting. "
-            "Latency is model-only on preloaded tensors and excludes data loading."
+            "Latency is model-only on preloaded tensors and excludes data loading, "
+            "preprocessing, network transfer, and end-to-end application overhead. "
+            "Timing results are hardware- and runtime-dependent."
         ),
     }
     with open(RESULT_DIR / "evaluation_metadata.json", "w", encoding="utf-8") as f:

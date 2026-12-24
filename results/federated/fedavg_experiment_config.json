@@ -14,7 +14,7 @@
     "device": "cpu",
     "best_round": 19,
     "best_validation_loss": 0.12111560525340491,
-    "training_time_seconds": 217.14913639996666,
+    "training_time_seconds": 155.06641309999395,
     "client_sizes": [
         22227,
         65920,
@@ -24,5 +24,29 @@
     "class_weights": [
         1.5655357142857143,
         0.7346237640355288
-    ]
+    ],
+    "input_features": 192,
+    "expected_training_records": 140272,
+    "deterministic_algorithms": true,
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false,
+    "environment": {
+        "python": "3.13.13",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scikit_learn": "1.10.0",
+        "pytorch": "2.16.0+cpu",
+        "cuda_available": false,
+        "cuda_version": null
+    },
+    "input_file_sha256": {
+        "training_dataset": "54c3257e52251c2b1d2d4d7922f174c314d47c25400becc6aa57aaf320db0e36",
+        "validation_dataset": "20284a707281c38f22e0f4da51bb8e59ccab51dac10281cd32187ae5241e4e79",
+        "client_partitions": {
+            "client_1": "22c88b0f6d38331ee7dbc092f7ac2387403516e455ee60114989a89a9892f49c",
+            "client_2": "2f1d3f107dbdfca6d0c113da626a1c64f8c6e7f1cb5058bb10b0c22e3e190ecd",
+            "client_3": "d89e88bcbaf37af34157b9e55ec794fda9c9d6082d2c33658ab55611e49ba95a",
+            "client_4": "8ec74aae85eeda22fc01161590a74a6072b400478cb6346786d331b563a7a851"
+        }
+    }
 }
